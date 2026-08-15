@@ -31,6 +31,9 @@
   const PULSE_INTERVAL_MS = 4200; // idle link-pulse every ~4s
   const MAX_LABELS = 16;
   const FOLDER_ANCHOR_Y = 300;    // drive folders float below the reactor
+  const REACTOR_KEEP = 285;       // vault nodes are kept OUTSIDE the reactor's
+                                  // orbit ring so games/apps never collide with
+                                  // contacts, notes and the rest of the vault
 
   class Graph {
     constructor(canvas, opts) {
@@ -97,7 +100,7 @@
           phase: Math.random() * Math.PI * 2,
           orbit: n.type === "game" || n.type === "app",
           orbitA: Math.random() * Math.PI * 2,
-          orbitR: 260 + Math.random() * 150,
+          orbitR: 365 + Math.random() * 105,
           orbitS: (0.00055 + Math.random() * 0.0009) * (Math.random() < 0.5 ? 1 : -1),
         };
       });
@@ -171,10 +174,14 @@
     _step(dt) {
       const CELL = this.cell;
       const step = Math.min(2.5, Math.max(0.5, dt / 16.7));
-      // repulsion, spatial-hash bounded, linear falloff (stable, settles)
+      // repulsion, spatial-hash bounded, linear falloff (stable, settles).
+      // Orbit nodes (games/apps) are immune — they'd shove the vault cluster
+      // every frame as they sweep past.
       for (const n of this.nodes) {
+        if (n.orbit) continue;
         let fx = 0, fy = 0;
         for (const m of this._neighbours(n)) {
+          if (m.orbit) continue;
           const dx = n.x - m.x, dy = n.y - m.y;
           const d2 = dx * dx + dy * dy;
           if (d2 > CELL * CELL || d2 < 0.01) continue;
@@ -218,6 +225,14 @@
         n.vx *= DAMPING; n.vy *= DAMPING;
         n.x += n.vx * step;
         n.y += n.vy * step;
+        // keep-out ring: nothing from the vault may drift into the reactor
+        // core or the orbit lanes — soft push back to REACTOR_KEEP
+        const kd = Math.hypot(n.x, n.y);
+        if (kd < REACTOR_KEEP && kd > 0.01) {
+          const push = (REACTOR_KEEP - kd) * 0.08;
+          n.x += (n.x / kd) * push;
+          n.y += (n.y / kd) * push;
+        }
         if (breathe) {
           n.x += Math.sin(this.time * 0.0012 + n.phase) * breathe * 0.02;
           n.y += Math.cos(this.time * 0.0011 + n.phase * 1.7) * breathe * 0.02;

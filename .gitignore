@@ -5,6 +5,9 @@
 __pycache__/
 *.pyc
 
+# runtime junk
+debug.log
+
 # personal data — memory/ is private by design
 memory/*.md
 
