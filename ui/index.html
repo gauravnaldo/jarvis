@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<canvas id="graph"></canvas>
+
+<header id="brand">
+  <div class="wordmark">JARVIS</div>
+  <div id="sysline">SYS&gt;ONLINE</div>
+  <div id="demo-badge" class="badge hidden">DEMO</div>
+  <div id="model-badge" class="badge hidden" title="Active LLM provider">MODEL</div>
+  <div id="model-offline-badge" class="badge warn hidden" title="No LLM reachable — routing by local scoring">MODEL OFFLINE</div>
+</header>
+
+<div id="toolbar">
+  <button id="btn-fit" class="iconbtn" title="Fit to view">⤢</button>
+  <button id="btn-labels" class="iconbtn on" title="Toggle labels">A</button>
+  <button id="btn-theme" class="iconbtn" title="Toggle theme">◐</button>
+</div>
+
+<aside id="panel-left">
+  <section id="inspector" class="hud">
+    <div class="section-label">INSPECTOR</div>
+    <div id="inspector-empty" class="muted">Click a node to open it.</div>
+    <div id="inspector-body" class="hidden">
+      <div id="insp-title"></div>
+      <div id="insp-meta"></div>
+      <div id="insp-links"></div>
+      <pre id="insp-text"></pre>
+    </div>
+  </section>
+  <section id="hubs" class="hud">
+    <div class="section-label">TOP HUBS</div>
+    <ol id="hubs-list"></ol>
+  </section>
+</aside>
+
+<aside id="panel-right">
+  <section id="filters" class="hud">
+    <div class="section-label">FILTERS</div>
+    <div id="filter-list"></div>
+  </section>
+  <section id="reactor-wrap" class="hud">
+    <div class="section-label">REACTOR STATUS</div>
+    <canvas id="reactor" width="150" height="150"></canvas>
+    <div id="reactor-label">idle</div>
+  </section>
+</aside>
+
+<section id="card"></section>
+
+<footer id="bottom">
+  <div id="bars" aria-hidden="true"></div>
+  <div id="caption"></div>
+  <form id="askbar" autocomplete="off">
+    <input id="ask-input" type="text" placeholder="Ask me anything…" autofocus>
+    <button id="ask-send" type="submit" class="iconbtn" title="Send">➤</button>
+  </form>
+  <div id="actions">
+    <button id="btn-wake" class="roundbtn" title="Wake word: say “JARVIS” to start">JARVIS ●</button>
+    <button id="btn-mic" class="roundbtn" title="Hold to talk (mic)">🎙</button>
+    <button id="btn-mute" class="roundbtn on" title="Toggle speech">🔊</button>
+    <button id="btn-brief" class="roundbtn" title="Brief me">⏱</button>
+    <button id="btn-plan" class="roundbtn" title="Plan my day">🗓</button>
+    <button id="btn-memory" class="roundbtn" title="Memory">🧠</button>
+    <button id="btn-voice" class="roundbtn" title="Clone my voice (upload a clean clip of your JARVIS voice, 1–3 min)">🗣</button>
+    <input id="voice-file" type="file" accept="audio/*,.mp3,.m4a,.wav" class="hidden">
+  </div>
+</footer>
+
+<div id="memory-panel" class="hidden">
+  <div class="section-label">MEMORY</div>
+  <div id="memory-list"></div>
+  <button id="memory-close" class="textbtn">close</button>
+</div>
+
+<script src="vendor/onnxruntime/ort.min.js"></script>
+<script src="oww.js"></script>
+<script src="graph.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
