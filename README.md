@@ -113,6 +113,6 @@ voice key — all produce visible errors, never silence.
 - **Voice endpoints 503** → `ELEVENLABS_API_KEY` missing or wrong in `.env`.
 - **MODEL OFFLINE badge** → expected without `OPENAI_API_KEY`; routing still
   works, it just isn't an LLM.
-- **Port in use** → `PORT=9000 python agent\main.py`.
+- **Port in use** → `PORT=8000 python agent\main.py`.
 - **Chat says "not in your notes"** → that's the honesty guardrail. Say
   "look up …" to send it to the web.
