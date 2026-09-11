@@ -1,6 +1,6 @@
 # JARVIS
 
-Voice-controlled study assistant for Gaurav Singh. Speaks via ElevenLabs,
+Voice-controlled study assistant from Gaurav Singh. Speaks via ElevenLabs,
 reads his notes, tracks deadlines, remembers facts. Python stdlib only on the
 server, vanilla JS in the browser. No frameworks, no build step, no package
 manager. Runs on a clean machine with one command.
